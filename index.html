@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naik Pangkat</title>
+<meta name="description" content="Latihan Tes Potensi untuk UPKP: verbal, numerik, dan figural.">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Naik Pangkat">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<style>
+/* hitam putih; benar dan salah dibedakan dengan bentuk, bukan warna */
+:root{color-scheme:light;--paper:#fff;--ink:#1d1d1f;--soft:#6e6e73;--line:#d2d2d7;--tint:#f5f5f7;--abu:#aeaeb2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#000;--ink:#f5f5f7;--soft:#a1a1a6;--line:#38383a;--tint:#1c1c1e;--abu:#636366}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#000;--ink:#f5f5f7;--soft:#a1a1a6;--line:#38383a;--tint:#1c1c1e;--abu:#636366}
+*{box-sizing:border-box;min-width:0}
+html,body,#app,#panel{height:100%}html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}button,summary,select{touch-action:manipulation}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+#panel{outline:0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em}h2{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.01em}h3{font-size:17px;font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;min-height:44px}
+button{border:0;border-radius:10px;background:none;padding:0 14px;font-weight:600;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.main{background:var(--ink);color:var(--paper);padding:0 22px;min-height:48px}.main:hover{opacity:.88}
+.sec{color:var(--soft);padding:0 10px}.sec:hover{color:var(--ink)}
+
+/* kerangka semua layar */
+.fokus{min-height:100%;padding:calc(4px + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(4vw,16px,env(safe-area-inset-left))}
+.atas{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:60px;font-weight:600;color:var(--soft)}.atas>:last-child{justify-self:end;display:flex;align-items:center;gap:6px}.atas button{color:var(--soft);padding:0 8px}.atas button:first-child{justify-self:start;margin-left:-8px}.atas>div button:first-child{margin-left:0}.atas button:hover{color:var(--ink)}.atas b{color:var(--ink);font-weight:700}
+.tengah{max-width:680px;margin:0 auto;padding-top:clamp(20px,9vh,96px)}
+.waktu{position:fixed;inset:env(safe-area-inset-top) 0 auto;height:4px;z-index:2}.waktu i{display:block;height:100%;background:var(--ink);width:100%}.waktu.mepet{height:9px}
+.nyawa{display:flex;gap:3px}.nyawa svg{width:20px;height:20px;display:block}
+.kecil{color:var(--soft);font-size:15px;font-weight:600;margin-bottom:10px}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+/* soal */
+.q{font-size:clamp(21px,2.6vw,28px);line-height:1.4;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+.deret{font-size:clamp(28px,5vw,44px);line-height:1.3;font-weight:700;letter-spacing:-.02em;margin-top:14px}
+.xy{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}.xy div{padding:2px 20px 4px 0;font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.4}.xy div+div{border-left:1px solid var(--line);padding-left:20px}.xy small{display:block;font-size:15px;color:var(--soft);font-weight:600}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;font-size:.86em;margin:0 .12em}.fr>span:first-child{border-bottom:2px solid;padding:0 .2em .08em}.fr>span:last-child{padding:.08em .2em 0}
+sup{font-size:.66em;line-height:0}
+.fig{margin-top:18px;max-width:340px}.fig svg{width:100%;height:auto;display:block}.fig text{font:700 15px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.batang{display:flex;gap:10px;align-items:flex-end;height:180px;max-width:420px;margin-top:18px;border-bottom:1px solid var(--ink)}.batang div{flex:1;text-align:center;font-weight:700;font-size:15px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.batang i{display:block;background:var(--ink)}.batang i.x{background:none;border:1px dashed var(--soft);border-bottom:0}
+.lab{display:flex;gap:10px;max-width:420px;padding-top:4px}.lab span{flex:1;text-align:center;font-size:14px;color:var(--soft);font-weight:600}
+.pil{margin-top:clamp(22px,4vh,40px);border-top:1px solid var(--line)}
+.pil button{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;min-height:56px;padding:6px 10px;border-radius:0;border-bottom:1px solid var(--line);font-size:19px;font-weight:500}
+.pil b{font-size:15px;font-weight:600;color:var(--soft)}
+.pil button:not(:disabled):hover{background:var(--tint)}.pil button:focus-visible{outline-offset:-3px}
+.pil button:disabled{cursor:default;color:var(--soft)}.pil .y,.pil .y:disabled{background:var(--ink);color:var(--paper);font-weight:700}.pil .n>span{text-decoration:line-through 2px}.pil .n small{color:var(--ink)}.pil .y b{color:inherit}.pil .pl{background:var(--ink);color:var(--paper);font-weight:700}.pil .pl b{color:inherit}.pil .pl:not(:disabled):hover{background:var(--ink)}.pil small{font-size:14px;font-weight:700}
+/* gambar figural dan pilihan bergambar */
+.premis{display:grid;gap:6px;margin-bottom:20px}.premis+.q{font-size:18px;color:var(--soft)}
+.gb{display:block;width:100%;height:auto}.gb *{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.gb .f0{fill:var(--paper)}.gb .f1{fill:var(--ink)}.gb .f2{fill:var(--abu)}.gb .fg{fill:none}.gb text{font:700 13px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--ink);stroke:none}
+.sel{display:grid;gap:clamp(4px,1vw,10px);margin-top:22px}.sel>div{border:1px solid var(--line);border-radius:6px;padding:4%;aspect-ratio:1;display:grid;place-items:center}.sel>.kosong{border:1px dashed var(--soft);font-size:clamp(20px,4vw,30px);font-weight:700}
+.sel.matriks{max-width:min(330px,78vw)}.sel.satu{max-width:150px}.sel.satu.besar{max-width:min(280px,72vw)}.sel.satu.besar>div{aspect-ratio:auto}.besar .gb *{stroke-width:1.6}.besar .gb text{stroke:none}.sel.satu>div{border:0;padding:0}.sel.satu.v>div{border-right:2px dashed var(--soft);border-radius:0;padding-right:8%}.sel.satu.h>div{border-bottom:2px dashed var(--soft);border-radius:0;padding-bottom:8%}
+.sel.analogi{grid-template-columns:1fr 18px 1fr 1px 1fr 18px 1fr;align-items:center;max-width:560px}.sel>i{font-style:normal;text-align:center;font-weight:700;color:var(--soft)}.sel>i.b{align-self:stretch;background:var(--line)}
+.pilg{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.4vw,14px);margin-top:clamp(22px,4vh,40px);padding-top:clamp(18px,3vh,28px);border-top:1px solid var(--line)}
+.pilg button{display:grid;gap:4px;justify-items:center;align-content:start;padding:0;border-radius:6px;font-size:15px;font-weight:600;color:var(--soft)}.pilg button>span{display:block;width:100%;padding:6%;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line)}.pilg button:disabled{cursor:default}.pilg b{font-weight:600}.pilg small{font-size:14px;font-weight:700;line-height:1.2}
+.pilg button:not(:disabled):hover>span{box-shadow:inset 0 0 0 1px var(--ink)}.pilg .y,.pilg .pl{color:var(--ink)}.pilg .y>span,.pilg .pl>span{box-shadow:inset 0 0 0 3px var(--ink)!important}.pilg .y b,.pilg .pl b{font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:0 11px}.pilg .n>span{box-shadow:none!important;outline:2px dashed var(--soft);outline-offset:-2px}.pilg .n b{text-decoration:line-through 2px}.pilg .n small{color:var(--ink)}
+details .sel{margin:0 0 14px;max-width:360px}details .sel.satu{max-width:110px}details .sel.satu.besar{max-width:200px}details .pilg{margin:0 0 16px;padding:0;border:0;max-width:420px}
+.fb{margin-top:22px;display:grid;gap:12px;justify-items:start}.fb h3{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}.fb h3 svg{width:26px;height:26px;flex:none}.fb p{font-size:17px;max-width:60ch;line-height:1.7}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));margin-top:32px}.nav button{padding:0;font-size:15px;font-weight:500;color:var(--soft)}.nav .is{color:var(--ink);font-weight:800}.nav .rg{text-decoration:underline 3px var(--ink);text-underline-offset:5px}.nav .kini{background:var(--tint)}
+.konf{border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:26px}.konf p{margin-top:6px}
+
+/* beranda dan hasil */
+.lead{font-size:18px;color:var(--soft);margin-top:12px;max-width:34em}
+.mode{margin-top:clamp(28px,6vh,56px)}
+.mode section{display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.mode section>button{grid-column:2;grid-row:1/3;min-width:148px}
+.mode p{color:var(--soft)}
+.garis{box-shadow:inset 0 0 0 1px var(--ink);min-height:48px;padding:0 22px}.garis:hover{background:var(--ink);color:var(--paper)}
+.atur{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}
+label{font-size:14px;font-weight:600;color:var(--soft)}
+select{appearance:none;display:block;width:100%;padding:0 26px 0 0;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:16px;font-weight:600;color:var(--ink);text-overflow:ellipsis;background:linear-gradient(45deg,#0000 50%,currentcolor 50%) calc(100% - 11px) 54%/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,currentcolor 50%) calc(100% - 5px) 54%/6px 6px no-repeat,var(--paper)}select:hover{border-color:var(--ink)}
+.bagian{border-top:1px solid var(--line);padding-top:24px;margin-top:0}.bagian>p{color:var(--soft);margin-top:4px}
+.top{display:grid;margin:14px 0 24px}
+.top div{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:0 14px;align-items:center;padding:4px 0}
+.top b{font-weight:600}.top em{font-style:normal;color:var(--soft);font-size:15px}.top button{grid-row:1/3;grid-column:3;padding:0;text-align:right}
+.top .bl{grid-column:1/3;height:3px;background:var(--line)}.top .bl i{display:block;height:100%;background:var(--ink)}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600;line-height:1.6}summary::marker{color:var(--soft)}details>:last-child{margin-bottom:22px}details p{line-height:1.7;max-width:64ch;margin-bottom:8px}
+.kel>summary{display:flex;justify-content:space-between;gap:14px;list-style:none}.kel>summary::-webkit-details-marker{display:none}.kel>summary em{font-style:normal;font-weight:500;color:var(--soft)}.kel>summary em::after{content:'+';display:inline-block;width:1.2em;text-align:right;color:var(--ink);font-weight:700}.kel[open]>summary em::after{content:'−'}.kel>.top{margin:0 0 18px}.kel:last-of-type{border-bottom:1px solid var(--line)}
+.besar>summary{font-size:21px;font-weight:700;letter-spacing:-.01em;padding:20px 0}
+.skala{position:relative;height:4px;background:var(--line);margin:48px 0 44px}.skala i{position:absolute;inset:0 auto 0 0;background:var(--ink)}.skala span{position:absolute;top:-6px;height:16px;width:2px;margin-left:-1px;background:var(--ink)}.skala span b,.skala u{position:absolute;white-space:nowrap;font-size:15px;font-weight:600;text-decoration:none}.skala span b{bottom:20px;right:0}.skala span+span b{right:auto;left:0}.skala u{top:12px;color:var(--soft)}
+.skala .aku{width:6px;margin-left:-3px;top:-10px;height:24px;border-radius:3px}.skala .aku b{bottom:auto;top:28px;left:50%;right:auto;transform:translateX(-50%);font-size:16px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:0 12px}
+.fakta{display:grid;gap:10px;padding:0;margin:0 0 14px;list-style:none}.fakta li{max-width:62ch}
+.hafal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;font-weight:600;font-size:18px}.hafal div{display:flex;align-items:center;gap:5px}
+.angka{font-size:clamp(64px,13vw,112px);font-weight:700;line-height:1;letter-spacing:-.045em;margin:6px 0 10px}
+@media(max-width:560px){.pilg{grid-template-columns:repeat(3,1fr);gap:14px 12px}}
+@media(max-width:640px){.nm{display:none}.hafal{grid-template-columns:repeat(2,1fr)}.mode section{grid-template-columns:1fr}.mode section>button{grid-column:1;grid-row:auto;margin-top:16px;order:3}.atur{gap:18px}}
+@media(max-width:480px){.tengah .aksi{gap:4px}.tengah .aksi .main{padding:0 18px}}
+</style>
+</head>
+<body>
+<main id="app" data-v="home"><section id="panel" tabindex="-1"></section></main>
+<script>window.PASANG = true; if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); navigator.storage?.persist?.().catch(() => {});</script>
+<script src="soal.js"></script>
+<script src="verbal.js"></script>
+<script src="figural.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app'), panel = $('#panel');
+const GOL = [['II/a', 'Pengatur Muda'], ['II/b', 'Pengatur Muda Tingkat I'], ['II/c', 'Pengatur'], ['II/d', 'Pengatur Tingkat I'], ['III/a', 'Penata Muda'], ['III/b', 'Penata Muda Tingkat I'], ['III/c', 'Penata'], ['III/d', 'Penata Tingkat I'], ['IV/a', 'Pembina'], ['IV/b', 'Pembina Tingkat I'], ['IV/c', 'Pembina Utama Muda'], ['IV/d', 'Pembina Utama Madya'], ['IV/e', 'Pembina Utama']];
+const AK = (GOL.length - 1) * 4, DETIK = [0, 45, 70, 90], TK = ['', 'Mudah', 'Sedang', 'Sulit'], TP = SOAL.TOPIK, BG = ['verbal', 'numerik', 'figural'].map(b => [b, SOAL.BAGIAN[b]]);
+const kecilT = t => TP[t].toLowerCase().replace(' x dan y', ' X dan Y'), pers = (a, b) => b ? Math.round(a / b * 100) + '% benar' : 'belum ada';
+const { num, pick } = SOAL;
+
+/* ---- data tersimpan di peramban ini ---- */
+const KEY = 'naik-pangkat-v1';
+let P = { best: 0, st: {}, salah: [], sim: [], suara: false, set: { topik: '', lv: '', n: '20', tempo: '60' } };
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) P = { ...P, ...x, set: { ...P.set, ...x.set } }; } catch {}
+const simpan = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
+const acc = t => { const s = P.st[t] || ''; return s ? [...s].filter(c => c === '1').length / s.length : null; };
+const catat = (q, i) => {
+  const ok = i === q.a; P.st[q.t] = ((P.st[q.t] || '') + (ok ? 1 : 0)).slice(-30);
+  const kunci = x => x.q.q + (x.q.s || '') + (x.q.xy || '') + (x.q.p || '') + JSON.stringify(x.q.fig || (x.q.c[0].g ? x.q.c : ''));
+  P.salah = P.salah.filter(x => kunci(x) !== kunci({ q })); if (!ok) P.salah.unshift({ q, i }); P.salah.length = Math.min(P.salah.length, 40); simpan(); return ok;
+};
+
+/* ---- teks ---- */
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const rich = s => esc(s).replace(/\{([^\/{}]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(\w+)/g, '<sup>$1</sup>');
+const mnt = d => { d = Math.max(0, Math.ceil(d)); return Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); };
+const golNama = s => GOL[Math.floor(s / 4)];
+
+// Elemen gambar figural: lihat figural.js. pas = potong ruang kosong di sekitar jaring kubus
+const tepi = G => { const P = G.filter(e => e[0] === 'p'), x = P.flatMap(e => e.slice(2).filter((_, i) => i % 2 === 0)), y = P.flatMap(e => e.slice(2).filter((_, i) => i % 2)), a = Math.min(...x) - 2, b = Math.min(...y) - 2; return [a, b, Math.max(...x) + 2 - a, Math.max(...y) + 2 - b].join(' '); };
+const gbr = (G, pas) => `<svg class="gb" viewBox="${pas ? tepi(G) : '0 0 100 100'}" aria-hidden="true">${G.map(e => e[0] === 'o' ? `<circle class="f${+e[1]}" cx="${+e[2]}" cy="${+e[3]}" r="${+e[4]}"/>` : e[0] === 't' ? `<text x="${+e[2]}" y="${e[3] + 4.6}" text-anchor="middle">${esc(e[4])}</text>` : `<${e[0] === 'p' ? 'polygon' : 'polyline'} class="${e[0] === 'p' ? 'f' + +e[1] : 'fg'}" points="${e.slice(2).map(Number).join(' ')}"/>`).join('')}</svg>`;
+const sel = f => { const k = f.r.map(g => g ? `<div>${gbr(g, f.b)}</div>` : '<div class="kosong">?</div>'), n = f.r.length; return `<div class="sel ${f.t} ${f.b ? 'besar' : ''} ${f.m || ''}"${f.t === 'analogi' ? '' : ` style="grid-template-columns:repeat(${f.t === 'matriks' ? 3 : n},1fr)${f.t === 'deret' ? `;max-width:${n * 118}px` : ''}"`}>${f.t === 'analogi' ? `${k[0]}<i>→</i>${k[1]}<i class="b"></i>${k[2]}<i>→</i>${k[3]}` : k.join('')}</div>`; };
+const fig = f => {
+  if (!f) return '';
+  if (f.k === 'sel') return sel(f);
+  if (f.k === 'batang') { const m = Math.max(...f.v.map(v => v || 0)); return `<div class="batang">${f.v.map(v => `<div>${v === null ? '?' : num(v)}<i class="${v === null ? 'x' : ''}" style="height:${v === null ? 45 : v / m * 82}%"></i></div>`).join('')}</div><div class="lab">${f.l.map(l => `<span>${esc(l)}</span>`).join('')}</div>`; }
+  const L = v => esc(v) + (v === '?' ? '' : ' cm');
+  if (f.k === 'siku') return `<div class="fig"><svg viewBox="0 0 300 170"><path d="M70 20V140H250Z" fill="var(--tint)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M70 122h18v18" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="60" y="85" text-anchor="end">${L(f.a)}</text><text x="160" y="162" text-anchor="middle">${L(f.b)}</text><text x="172" y="70">${L(f.c)}</text></svg></div>`;
+  if (f.k === 'bulat') return `<div class="fig"><svg viewBox="0 0 300 180"><rect x="80" y="8" width="140" height="140" fill="var(--soft)"/><circle cx="150" cy="78" r="70" fill="var(--paper)"/><text x="150" y="170" text-anchor="middle">${f.s} cm</text></svg></div>`;
+  if (f.k === 'jalan') { const k = Math.min(250 / (f.p + 2 * f.w), 140 / (f.l + 2 * f.w)), a = (f.p + 2 * f.w) * k, b = (f.l + 2 * f.w) * k, w = f.w * k; return `<div class="fig"><svg viewBox="0 0 300 ${b + 10}"><rect x="5" y="5" width="${a}" height="${b}" fill="var(--line)"/><rect x="${5 + w}" y="${5 + w}" width="${f.p * k}" height="${f.l * k}" fill="var(--paper)"/><text x="${5 + a / 2}" y="${10 + b / 2}" text-anchor="middle">${f.p} m × ${f.l} m</text></svg></div>`; }
+  return '';
+};
+const soalHtml = q => `${q.p ? `<div class="premis">${q.p.map(t => `<p class="q">${rich(t)}</p>`).join('')}</div>` : ''}<p class="q">${rich(q.q)}</p>${q.s ? `<p class="deret">${rich(q.s)}</p>` : ''}${q.xy ? `<div class="xy">${q.xy.map((t, i) => `<div><small>${'XY'[i]}</small>${rich(t)}</div>`).join('')}</div>` : ''}${fig(q.fig)}`;
+
+// Daftar pilihan, teks atau gambar. kls(i) = kelas, ket(i) = keterangan kecil
+const pilihan = (q, atr, kls = () => '', ket = () => '') => { const g = !!q.c[0].g; return `<div class="${g ? 'pilg' : 'pil'}">${q.c.map((c, i) => `<button ${atr(i)} class="${kls(i)}"${g ? ` aria-label="Gambar ${'ABCDE'[i]}${ket(i) ? ', ' + ket(i) : ''}"` : ''}>${g ? `<span>${gbr(c.g)}</span><b>${'ABCDE'[i]}</b>` : `<b>${'ABCDE'[i]}</b><span>${rich(c)}</span>`}${ket(i) ? `<small>${ket(i)}</small>` : ''}</button>`).join('')}</div>`; };
+const kunciPil = (q, j) => pilihan(q, () => 'disabled', i => i === q.a ? 'y' : i === j ? 'n' : '', i => i === q.a ? 'Kunci' : i === j ? 'Jawabanmu' : '');
+
+/* ---- suara ---- */
+let ac; const bunyi = (...f) => { if (!P.suara) return; try { ac = ac || new AudioContext(); if (ac.state !== 'running') ac.resume(); f.forEach((hz, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .1; o.type = 'triangle'; o.frequency.value = hz; g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .22); }); } catch {} };
+
+/* ---- permainan ---- */
+let S = { v: 'home' };
+const topikLemah = b0 => { const k = SOAL.BAGIAN[b0].topik, b = k.map(t => { const a = acc(t); return a === null ? 1.4 : 1 + 2.5 * (1 - a); }); let r = Math.random() * b.reduce((x, y) => x + y); return k.find((_, i) => (r -= b[i]) < 0) || k[0]; };
+// '' = semua bagian sama seringnya, 'b:verbal' = satu bagian, selain itu satu topik
+const pilihTopik = t => !t ? topikLemah(pick(BG)[0]) : t.startsWith('b:') ? topikLemah(t.slice(2)) : t;
+const soalBaru = () => {
+  let q; const r = Math.floor(S.step / 4);
+  if (S.m === 'ulang') q = S.antre.shift();
+  else if (S.m === 'latih') { q = SOAL.ambil(pilihTopik(S.topik), +S.lv || pick([1, 2, 2, 3]), S.akhir); }
+  else q = SOAL.ambil(pilihTopik(''), pick(r < 4 ? [1, 1, 1, 2] : r < 8 ? [1, 2, 2, 2, 3] : [2, 2, 3, 3, 3]), S.akhir);
+  S.akhir = [...S.akhir, q.id].slice(-(S.m === 'latih' && TP[S.topik] ? 2 : 8));
+  S.q = q; S.fb = null; S.left = S.tot = DETIK[q.lv];
+};
+const mulai = (m, x = {}) => { S = { v: 'main', m, step: 0, hp: 3, run: 0, n: 0, ok: 0, per: {}, salah: [], akhir: [], jeda: false, ...x }; soalBaru(); tampil(true); };
+const jawab = i => {
+  if (S.v !== 'main' || S.fb || S.jeda) return;
+  const q = S.q, ok = catat(q, i), cepat = ok && S.m === 'naik' && S.left > S.tot / 2, r0 = Math.floor(S.step / 4);
+  S.n++; const p = S.per[q.t] = S.per[q.t] || [0, 0]; p[1]++; let kabar = '';
+  if (ok) {
+    S.ok++; S.run++; p[0]++; S.step = Math.min(AK, S.step + (cepat ? 2 : 1));
+    if (S.m === 'naik' && S.run % 5 === 0 && S.hp < 3) { S.hp++; kabar = 'Lima benar beruntun, nyawa bertambah'; }
+    if (Math.floor(S.step / 4) > r0) { const g = golNama(S.step); kabar = `Naik ke ${g[0]} ${g[1]}`; bunyi(523, 659, 784, 1047); } else bunyi(660, 880);
+  } else { S.run = 0; S.salah.push({ q, i }); if (S.m === 'naik') S.hp--; bunyi(220, 165); }
+  if (S.m === 'naik') { P.best = Math.max(P.best, Math.floor(S.step / 4)); simpan(); }
+  S.fb = { i, ok, cepat, kabar }; tampil();
+};
+const lanjut = () => {
+  if (S.v !== 'main' || !S.fb) return;
+  if ((S.m === 'naik' && (S.hp < 1 || S.step >= AK)) || (S.m === 'ulang' && !S.antre.length)) return selesai();
+  soalBaru(); tampil(true);
+};
+const selesai = () => { if (!S.n && S.m !== 'sim') { S = { v: 'home' }; return tampil(true); } S = { ...S, v: 'hasil' }; tampil(true); };
+
+const mulaiSim = () => {
+  const n = +P.set.n, qs = []; let akhir = [];
+  for (let i = 0; i < n; i++) { const b = Math.floor(i * 3 / n), a = Math.ceil(b * n / 3), m = Math.ceil((b + 1) * n / 3) - a, T = BG[b][1].topik, q = SOAL.ambil(T[Math.floor((i - a) * T.length / m)], [1, 2, 3, 2][i % 4], akhir); akhir = [...akhir, q.id].slice(-6); qs.push(q); }
+  const tot = n * +P.set.tempo; S = { v: 'sim', m: 'sim', qs, ans: Array(n).fill(null), ragu: Array(n).fill(false), i: 0, left: tot, tot, konf: false }; tampil(true);
+};
+const kumpul = () => {
+  const per = {}, salah = []; let ok = 0;
+  S.qs.forEach((q, i) => { const a = S.ans[i], b = a === q.a, p = per[q.t] = per[q.t] || [0, 0]; p[1]++; if (a !== null) catat(q, a); if (b) { ok++; p[0]++; } else salah.push({ q, i: a }); });
+  const n = S.qs.length, nilai = Math.round(200 + 600 * ok / n); P.sim = [...P.sim, { nilai, n, t: Date.now() }].slice(-8); simpan();
+  S = { v: 'hasil', m: 'sim', n, ok, nilai, per, salah, sisa: S.left }; tampil(true);
+};
+
+/* ---- tampilan ---- */
+const hati = on => `<svg viewBox="0 0 24 24"><path d="M12 21C3 14 2 10 2 7.500A5.300 5.300 0 0 1 12 5a5.300 5.300 0 0 1 10 2.500C22 10 21 14 12 21z" fill="${on ? 'var(--ink)' : 'none'}" stroke="var(--ink)" stroke-width="2"/></svg>`;
+const tanda = ok => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.5" stroke="var(--ink)"${ok ? ' fill="var(--ink)"' : ''}/><path d="${ok ? 'M7.5 12.5l3 3 6-6.500' : 'M8.500 8.500l7 7m0-7l-7 7'}" stroke="var(--${ok ? 'paper' : 'ink'})"/></svg>`;
+const opt = (v, o) => o.map(([k, t]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${t}</option>`).join('');
+const bagan = (aku, isi) => `<div class="skala">${isi ? `<i style="width:${(aku - 200) / 6}%"></i>` : ''}<span style="left:${250 / 6}%"><b>450 Tingkat IV</b></span><span style="left:${275 / 6}%"><b>475 Tingkat V, VI</b></span>${isi ? `<span class="aku" style="left:${(aku - 200) / 6}%"><b>${aku}</b></span>` : ''}<u style="left:0">200</u><u style="right:0">800</u></div>`;
+const jml = L => L.reduce((a, [x, y]) => [a[0] + x, a[1] + y], [0, 0]), nilaiT = k => { const s = P.st[k] || ''; return [[...s].filter(c => c === '1').length, s.length]; };
+const barisTopik = () => BG.map(([b, { nama, topik }]) => `<details class="kel"><summary>${nama}<em>${pers(...jml(topik.map(nilaiT)))}</em></summary><div class="top">${barisB(topik)}</div></details>`).join('');
+const barisB = L => L.map(k => [k, TP[k]]).map(([k, t]) => { const a = acc(k); return `<div><b>${t}</b><em>${a === null ? 'belum ada' : Math.round(a * 100) + '% benar'}</em><span class="bl"><i style="width:${(a || 0) * 100}%"></i></span><button class="sec" data-a="latih" data-t="${k}" aria-label="Latih ${t}">Latih</button></div>`; }).join('');
+const barisHasil = (k, t, [a, b]) => `<div><b>${t}</b><em>${a} dari ${b}</em><span class="bl"><i style="width:${b ? a / b * 100 : 0}%"></i></span><button class="sec" data-a="latih" data-t="${k}" aria-label="Latih ${t}">Latih</button></div>`;
+const perTopik = () => Object.keys(TP).filter(k => S.per[k]).map(k => barisHasil(k, TP[k], S.per[k])).join('');
+const daftarSalah = L => L.map(({ q, i }) => `<details><summary>${q.p ? rich(q.p.join(' ')) + ' ' : q.fig?.k === 'sel' || q.c[0].g ? TP[q.t] + '. ' : ''}${rich(q.q)} ${q.s ? rich(q.s) : ''}${q.xy ? `X: ${rich(q.xy[0])}. Y: ${rich(q.xy[1])}.` : ''}</summary>${fig(q.fig)}${q.c[0].g ? `${i === null || i < 0 ? '<p>Tidak dijawab.</p>' : ''}${kunciPil(q, i)}` : `<p>${i === null || i < 0 ? 'Tidak dijawab.' : `Jawabanmu: ${rich(q.c[i])}.`} Yang benar: <b>${rich(q.c[q.a])}</b>.</p>`}<p>${rich(q.ex)}</p></details>`).join('');
+
+const terpasang = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+
+const V = {
+  home() {
+    const h = [['12,5%', '1/8'], ['37,5%', '3/8'], ['62,5%', '5/8'], ['87,5%', '7/8'], ['5%', '1/20'], ['15%', '3/20'], ['20%', '1/5'], ['25%', '1/4'], ['40%', '2/5'], ['60%', '3/5'], ['75%', '3/4'], ['33,3%', '1/3']];
+    return `<div class="fokus"><div class="atas"><span></span><span></span><div><button data-a="suara" aria-pressed="${P.suara}">${P.suara ? 'Suara nyala' : 'Suara mati'}</button></div></div><div class="tengah">
+    <h1>Naik Pangkat</h1><p class="lead">Latihan Tes Potensi untuk UPKP: verbal, numerik, dan figural. Jawab benar untuk naik golongan, dari II/a sampai IV/e.</p>
+    <div class="mode">
+    <section><h2>Naik tangga</h2><p>Tiga nyawa dan waktu berjalan. Empat langkah untuk naik satu golongan; jawab sebelum separuh waktu untuk dua langkah.${P.best ? ` Rekormu ${GOL[P.best].join(' ')}.` : ''}</p><button class="main" data-a="naik">Mulai naik</button></section>
+    <section><h2>Latihan topik</h2><p>Tanpa batas waktu, pembahasan langsung muncul.</p><button class="garis" data-a="latih-set">Mulai latihan</button><div class="atur"><label>Topik<select id="topik">${opt(P.set.topik, [['', 'Semua topik']])}${BG.map(([b, { nama, topik }]) => `<optgroup label="${nama}">${opt(P.set.topik, [['b:' + b, 'Semua ' + nama.toLowerCase()], ...topik.map(k => [k, TP[k]])])}</optgroup>`).join('')}</select></label><label>Kesulitan<select id="lv">${opt(P.set.lv, [['', 'Campur'], [1, 'Mudah'], [2, 'Sedang'], [3, 'Sulit']])}</select></label></div></section>
+    <section><h2>Simulasi</h2><p>Verbal, numerik, dan figural sama banyak. Pembahasan di akhir, nilai skala 200–800.</p><button class="garis" data-a="sim">Mulai simulasi</button><div class="atur"><label>Jumlah<select id="n">${opt(P.set.n, [[20, '20 soal'], [40, '40 soal'], [120, '120 soal, seperti ujian']])}</select></label><label>Tempo<select id="tempo">${opt(P.set.tempo, [[45, '45 detik per soal'], [60, '60 detik per soal'], [90, '90 detik per soal']])}</select></label></div></section>
+    </div>
+    <section class="bagian"><h2>Kemampuan per topik</h2><p>Dari 30 jawaban terakhir. Topik yang lemah lebih sering muncul.</p><div style="margin:14px 0 28px">${barisTopik()}</div>${P.salah.length ? `<div class="aksi" style="margin:0 0 28px"><button class="garis" data-a="ulang">Ulangi ${P.salah.length} soal yang salah</button></div>` : ''}</section>
+    ${P.sim.length ? `<details class="besar"><summary>Simulasi terakhir: ${P.sim.at(-1).nilai}</summary><div class="batang">${P.sim.map(x => `<div style="max-width:56px">${x.nilai}<i style="height:${(x.nilai - 200) / 600 * 82 + 2}%"></i></div>`).join('')}</div></details>` : ''}
+    ${window.PASANG && !terpasang() ? '<details class="besar"><summary>Pasang di iPhone</summary><ul class="fakta"><li>1. Buka halaman ini di <b>Safari</b>.</li><li>2. Ketuk tombol <b>Bagikan</b>.</li><li>3. Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ul><p>Setelah dipasang, permainan terbuka satu layar penuh dan jalan tanpa internet. Kemajuan di aplikasi terpisah dari kemajuan di Safari, jadi pasang dulu sebelum mulai berlatih.</p></details>' : ''}
+    <details class="besar"><summary>Target nilai Tes Potensi</summary>${bagan(200)}<ul class="fakta"><li>Tes Potensi berisi <b>120 soal</b> (verbal, numerik, dan figural). Pembagian tiap bagian tidak disebut di aturan ini, jadi simulasi membaginya rata.</li><li>Lulus Tingkat IV butuh <b>50 jawaban benar</b> dari 120. Tingkat V dan VI butuh <b>55</b>.</li><li>Jawaban salah <b>tidak mengurangi nilai</b>, jadi jangan ada yang dikosongkan.</li><li>Lolos batas nilai belum tentu lulus: kuota diisi menurut peringkat, dan nilai Tes Potensi dipakai saat nilai akhir sama.</li></ul><p>Sumber: <a href="https://jdih.kemenkeu.go.id/api/download/ea672902-7ede-411a-bea9-eccdbc98b491/Nomor%20215%20Tahun%202023.pdf">Keputusan Nomor 215 Tahun 2023 di JDIH Kemenkeu</a>. Cek pengumuman terbaru untuk waktu ujian.</p></details>
+    <details class="besar"><summary>Hafalan persen dan rumus</summary><div class="hafal">${h.map(([a, b]) => `<div>${a} = ${rich(`{${b}}`)}</div>`).join('')}</div>
+    <ul class="fakta" style="margin-top:22px">${['a^2 − b^2 = (a + b)(a − b)', 'p% dari q sama dengan q% dari p', 'Kerja bersama = {A × B/A + B}', 'Diskon 50% + 20% = bayar 0,5 × 0,8 = 40%', 'Berpapasan: kecepatan dijumlah. Menyusul: kecepatan dikurang', 'Tripel siku-siku: 3-4-5, 5-12-13, 8-15-17, 7-24-25', 'Urutan penting: permutasi. Tidak penting: kombinasi', 'x^2 = 49 punya dua jawaban: 7 dan −7'].map(t => `<li>${rich(t)}</li>`).join('')}</ul></details>
+    </div></div>`;
+  },
+  main() {
+    const q = S.q, f = S.fb, g = golNama(S.step), naik = S.m === 'naik';
+    const skor = naik ? `<b>${g[0]}</b><span class="nm"> ${g[1]}</span>${S.step < AK ? ` ${S.step % 4}/4` : ``}` : S.m === 'ulang' ? `${S.antre.length + (f ? 0 : 1)} soal lagi` : S.n ? `<b>${S.ok}</b> dari ${S.n} benar` : 'Latihan';
+    const atas = `${naik ? '<div class="waktu"><i id="wkt"></i></div>' : ''}<div class="atas"><button data-a="home">Keluar</button><span>${skor}</span><div>${naik ? `<div class="nyawa" role="img" aria-label="Nyawa ${S.hp} dari 3">${[1, 2, 3].map(i => hati(i <= S.hp)).join('')}</div>${S.jeda || f ? '' : '<button data-a="jeda">Jeda</button>'}` : ''}</div></div>`;
+    if (S.jeda) return `<div class="fokus">${atas}<div class="tengah"><h2>Dijeda</h2><p style="margin-top:8px">Soal disembunyikan dan waktu berhenti.</p><div class="aksi"><button class="main" data-a="jeda">Lanjutkan</button></div></div></div>`;
+    const judul = f && (f.ok ? (f.cepat ? 'Benar dan cepat, naik dua langkah' : 'Benar') : f.i < 0 ? 'Waktu habis' : 'Belum tepat');
+    return `<div class="fokus">${atas}<div class="tengah"><p class="kecil">${TP[q.t]}, ${TK[q.lv].toLowerCase()}</p>${soalHtml(q)}
+    ${f ? kunciPil(q, f.i) : pilihan(q, i => `data-a="jawab" data-i="${i}"`)}
+    <div aria-live="polite">${f ? `<div class="fb"><h3>${tanda(f.ok)}${judul}</h3>${f.kabar ? `<p><b>${f.kabar}.</b></p>` : ''}<p>${rich(q.ex)}</p><button class="main" data-a="lanjut" id="lanjut">${naik && (S.hp < 1 || S.step >= AK) || S.m === 'ulang' && !S.antre.length ? 'Lihat hasil' : 'Soal berikutnya'}</button></div>` : ''}</div></div></div>`;
+  },
+  sim() {
+    const q = S.qs[S.i], n = S.qs.length, isi = S.ans.filter(a => a !== null).length;
+    return `<div class="fokus"><div class="waktu"><i id="wkt"></i></div><div class="atas"><button data-a="tanya">Keluar</button><b id="jam" role="timer">${mnt(S.left)}</b><div><button data-a="tanya">Kumpulkan</button></div></div><div class="tengah">
+    ${S.konf ? `<div class="konf"><h3>Kumpulkan sekarang?</h3><p>${isi < n ? `${n - isi} soal belum dijawab. Jawaban salah tidak mengurangi nilai, jadi sebaiknya tebak dulu.` : 'Semua soal sudah dijawab.'}</p><div class="aksi" style="margin-top:12px"><button class="main" data-a="kumpul">Ya, kumpulkan</button><button class="sec" data-a="tanya">Kembali ke soal</button><button class="sec" data-a="batal">Keluar tanpa nilai</button></div></div>` : ''}
+    <p class="kecil">Soal ${S.i + 1} dari ${n}, ${kecilT(q.t)}</p>${soalHtml(q)}${pilihan(q, i => `data-a="pilih" data-i="${i}" aria-pressed="${S.ans[S.i] === i}"`, i => S.ans[S.i] === i ? 'pl' : '')}
+    <div class="aksi"><button class="sec" data-a="ke" data-i="${S.i - 1}" ${S.i ? '' : 'disabled style="opacity:.45"'}>Sebelumnya</button><button class="sec" data-a="ragu" aria-pressed="${S.ragu[S.i]}">${S.ragu[S.i] ? 'Hapus ragu' : 'Tandai ragu'}</button>${S.i < n - 1 ? `<button class="main" data-a="ke" data-i="${S.i + 1}">Berikutnya</button>` : '<button class="main" data-a="tanya">Kumpulkan</button>'}</div>
+    <div class="nav" aria-label="Daftar soal">${S.qs.map((_, i) => `<button data-a="ke" data-i="${i}" class="${S.ans[i] !== null ? 'is' : ''} ${S.ragu[i] ? 'rg' : ''} ${i === S.i ? 'kini' : ''}" aria-label="Soal ${i + 1}${S.ans[i] !== null ? ', terjawab' : ''}${S.ragu[i] ? ', ragu' : ''}">${i + 1}</button>`).join('')}</div></div></div>`;
+  },
+  hasil() {
+    const sim = S.m === 'sim', g = golNama(S.step || 0), lemah = Object.entries(S.per).filter(([, [a, b]]) => a < b).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
+    const j = sim ? (S.nilai >= 475 ? 'Di atas batas semua tingkat' : S.nilai >= 450 ? 'Lolos batas Tingkat IV, kurang sedikit untuk V dan VI' : 'Masih di bawah batas 450') : S.m === 'naik' ? (S.step >= AK ? 'Sampai puncak: Pembina Utama' : `Berhenti di ${g[0]} ${g[1]}`) : 'Latihan selesai';
+    return `<div class="fokus"><div class="atas"><button data-a="home">Beranda</button><span></span><div></div></div><div class="tengah"><h2>${j}</h2><p class="angka">${sim ? S.nilai : `${Math.round(S.ok / S.n * 100)}%`}</p><p style="margin-top:8px">${S.ok} dari ${S.n} soal benar${sim ? `, sisa waktu ${mnt(S.sisa)}. Nilai = 200 + 600 × ${S.ok} ÷ ${S.n}.` : '.'}</p>${sim ? bagan(S.nilai, 1) : ''}
+    ${sim ? `<div class="top">${BG.map(([b, x]) => barisHasil('b:' + b, x.nama, jml(x.topik.map(k => S.per[k] || [0, 0])))).join('')}</div><details><summary>Rincian per topik</summary><div class="top" style="margin-top:0">${perTopik()}</div></details>` : `<div class="top">${perTopik()}</div>`}
+    <div class="aksi"><button class="main" data-a="${sim ? 'sim' : S.m === 'naik' ? 'naik' : 'latih-lagi'}">${sim ? 'Simulasi lagi' : S.m === 'naik' ? 'Naik lagi dari II/a' : 'Latihan lagi'}</button>${lemah ? `<button class="garis" data-a="latih" data-t="${lemah[0]}">Latih ${kecilT(lemah[0])}</button>` : ''}</div>
+    ${S.salah.length ? `<h2 style="margin:36px 0 12px">Pembahasan ${S.salah.length} soal yang belum benar</h2>${daftarSalah(S.salah)}` : ''}</div></div>`;
+  }
+};
+const jamUi = () => { const w = $('#wkt'); if (w) { w.style.width = Math.max(0, S.left / S.tot * 100) + '%'; w.parentNode.classList.toggle('mepet', S.left / S.tot < .25); } const j = $('#jam'); if (j) j.textContent = mnt(S.left); };
+const tampil = atas => {
+  app.dataset.v = S.v; panel.innerHTML = V[S.v]();
+  jamUi(); if (atas) { scrollTo(0, 0); panel.scrollTop = 0; panel.focus({ preventScroll: true }); }
+  const l = $('#lanjut'); if (l) { l.focus({ preventScroll: true }); l.scrollIntoView({ block: 'nearest' }); }
+};
+const A = {
+  home() { if (S.v === 'main' && S.n) return selesai(); if (S.v === 'sim') { S.konf = true; return tampil(true); } S = { v: 'home' }; tampil(true); },
+  naik() { mulai('naik'); }, latih(d) { mulai('latih', { topik: d.t, lv: '' }); }, 'latih-set'() { mulai('latih', { topik: P.set.topik, lv: P.set.lv }); }, 'latih-lagi'() { mulai('latih', { topik: S.topik || '', lv: S.lv || '' }); },
+  ulang() { mulai('ulang', { antre: P.salah.map(x => x.q) }); }, sim: mulaiSim, jawab(d) { jawab(+d.i); }, lanjut, selesai, jeda() { S.jeda = !S.jeda; tampil(); },
+  suara() { P.suara = !P.suara; simpan(); tampil(); bunyi(660); $('[data-a=suara]')?.focus(); },
+  pilih(d) { S.ans[S.i] = +d.i; tampil(); }, ke(d) { const i = +d.i; if (i >= 0 && i < S.qs.length) { S.i = i; S.konf = false; tampil(true); } }, ragu() { S.ragu[S.i] = !S.ragu[S.i]; tampil(); }, tanya() { S.konf = !S.konf; tampil(true); }, batal() { S = { v: 'home' }; tampil(true); }, kumpul
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset); });
+document.addEventListener('change', e => { if (e.target.id in P.set) { P.set[e.target.id] = e.target.value; simpan(); } });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /SELECT|INPUT/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), i = '12345'.indexOf(k) >= 0 ? +k - 1 : k.length === 1 ? 'abcde'.indexOf(k) : -1;
+  if (S.v === 'main' && !S.fb && i >= 0 && i < S.q.c.length) jawab(i);
+  else if (S.v === 'sim') { if (i >= 0 && i < S.qs[S.i].c.length) A.pilih({ i }); else if (k === 'arrowright') A.ke({ i: S.i + 1 }); else if (k === 'arrowleft') A.ke({ i: S.i - 1 }); }
+  else if (S.v === 'main' && S.fb && k === 'enter' && e.target.tagName !== 'BUTTON') lanjut();
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (S.v === 'main' && S.m === 'naik' && !S.fb && !S.jeda) { S.jeda = true; tampil(); } titip(); });
+// Ponsel bisa menutup aplikasi kapan saja: simpan sesi yang sedang berjalan, lanjutkan saat dibuka lagi
+const SESI = KEY + '-sesi';
+const titip = () => { try { if (S.v === 'main' || S.v === 'sim') localStorage.setItem(SESI, JSON.stringify({ t: Date.now(), S })); else localStorage.removeItem(SESI); } catch {} };
+const ambilSesi = () => { try { const x = JSON.parse(localStorage.getItem(SESI)); if (x && Date.now() - x.t < 432e5 && (x.S.v === 'main' || x.S.v === 'sim')) { if (x.S.m === 'naik' && !x.S.fb) x.S.jeda = true; return x.S; } } catch {} return null; };
+addEventListener('pagehide', titip);
+let t0 = performance.now();
+setInterval(() => {
+  const t = performance.now(), dt = Math.min(2, (t - t0) / 1000); t0 = t;
+  if (S.v === 'main' && S.m === 'naik' && !S.fb && !S.jeda) { S.left -= dt; if (S.left <= 0) jawab(-1); else jamUi(); }
+  else if (S.v === 'sim') { S.left -= dt; if (S.left <= 0) { S.left = 0; kumpul(); } else jamUi(); }
+}, 150);
+const boot = d => { S = d && d.S && V[d.S.v] ? d.S : ambilSesi() || S; tampil(); };
+window.claude?.hot?.snapshot(() => ({ S }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
