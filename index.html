@@ -43,32 +43,39 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-
 /* ukuran teks besar, dipilih di menu */
 [data-teks=besar] :is(.tengah,.judul,.pintu button){zoom:1.18}
 /* tombol utama menempel di bawah layar selama isi masih panjang */
-.bar{position:sticky;bottom:0;z-index:2;background:linear-gradient(transparent,var(--d) 12px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar{position:sticky;bottom:0;z-index:2;background:linear-gradient(transparent,var(--d) 15px);box-shadow:0 2px 0 var(--d);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px -4px 0;padding:18px 4px calc(12px + env(safe-area-inset-bottom))}
 .bulat{background:var(--paper);width:58px;min-height:58px;padding:0;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1.5px var(--tepi)}.bulat svg{width:24px;height:24px}.bulat:disabled{opacity:.35;cursor:default}
 .panah{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* beranda: seluruh layar adalah tombol */
 .nama{font-size:min(15.7vw,25vh);line-height:1;letter-spacing:-.045em;white-space:nowrap;padding:.02em max(var(--sisi),env(safe-area-inset-right)) .2em max(calc(var(--sisi) - .05em),env(safe-area-inset-left));overflow:clip}
-.pintu{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,1fr)}
+.pintu{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,1fr)}.pintu button{grid-column:span 2}.pintu button:nth-child(n+4){grid-column:span 3}
+@media(min-width:1001px){.pintu b{grid-column:1/-1}.pintu .a b,.pintu .b b,.pintu .e b{font-size:clamp(29px,3.4vw,52px)}.pintu button i{grid-row:2}}
+@media(max-width:1000px){.pintu button{grid-column:span 3}.pintu button:first-child{grid-column:span 6}}
 .pintu button{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:4px 16px;text-align:left;border-radius:0;padding:clamp(16px,3vw,34px) max(var(--sisi),env(safe-area-inset-right)) clamp(16px,3vw,34px) max(var(--sisi),env(safe-area-inset-left));background:var(--kuning);color:var(--di);font-weight:500;align-content:start}
 .pintu button:focus-visible{outline-color:currentColor;outline-offset:-8px}
 .pintu b{font-size:clamp(29px,4.2vw,52px);line-height:1.12;font-weight:700;letter-spacing:-.03em}.pintu span{grid-row:2;font-size:clamp(16px,1.5vw,19px);line-height:1.4;max-width:30em;text-wrap:balance}
 .pintu i,.baris i{grid-row:1/3;grid-column:2;align-self:end;display:grid;place-items:center;width:62px;height:40px;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor}.pintu i svg,.baris i svg{width:22px;height:22px}
-.pintu .a{background:var(--ungu)}.pintu .b{background:var(--hijau)}.pintu .c{background:var(--merah)}
+.pintu .a{background:var(--ungu)}.pintu .b{background:var(--hijau)}.pintu .c{background:var(--merah)}.pintu .e{background:var(--biru)}
 .pintu button:hover i{background:var(--di);color:#fff;box-shadow:none}
 
 /* chip pilihan dan daftar topik */
 .grup{margin-top:26px}.grup>p{font-weight:600;color:var(--soft);margin-bottom:10px}
-.chip{display:flex;flex-wrap:wrap;gap:10px}.chip button{background:var(--paper);padding:0 20px;box-shadow:inset 0 0 0 1.5px var(--tepi)}.chip button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}.chip button[aria-pressed=true]{background:var(--w);color:var(--di);box-shadow:inset 0 0 0 2.5px var(--ink);font-weight:700}
+.chip{display:flex;flex-wrap:wrap;gap:10px}.chip button{background:var(--paper);min-width:44px;padding:0 20px;box-shadow:inset 0 0 0 1.5px var(--tepi)}.chip button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}.chip button[aria-pressed=true]{background:var(--w);color:var(--di);box-shadow:inset 0 0 0 2.5px var(--ink);font-weight:700}
 .lebar{width:100%;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left}.lebar svg{width:24px;height:24px;flex:none}
 .daftar{margin-top:14px;border-top:1px solid var(--line)}.baris{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:0 14px;width:100%;min-height:76px;padding:8px 0;text-align:left;border-radius:0;border-bottom:1px solid var(--line)}.baris b{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.3}.baris em{font-style:normal;font-weight:500;font-size:16px;color:var(--soft)}.baris i{align-self:center;background:var(--w);color:var(--di);box-shadow:none}.baris:hover i{box-shadow:inset 0 0 0 2.5px var(--di)}.baris:focus-visible{outline-offset:-3px}
+
+/* speed run: jumlah soal bebas, topik boleh lebih dari satu */
+.chip input{font:inherit;font-weight:600;color:var(--ink);width:112px;min-height:48px;border:0;border-radius:99px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--tepi);text-align:center;padding:0 12px;appearance:textfield;-moz-appearance:textfield}.chip input::-webkit-inner-spin-button{appearance:none;margin:0}.chip input::placeholder{color:var(--ink);opacity:1}.chip input:focus{outline:3px solid var(--ink);outline-offset:2px}.chip input:focus::placeholder{color:transparent}.chip input:not(:placeholder-shown){background:var(--w);color:var(--di);font-weight:700;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.tengah .chip.bebas button{flex:0 1 auto;padding:0 16px}
+[data-v=main] .atas.oke{background:var(--hijau);color:var(--di)}[data-v=main] .atas.salah{background:var(--merah);color:var(--di)}.vonis{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700}.vonis svg{width:28px;height:28px}
 
 /* menu, bisa dibuka dari semua halaman */
 #menu{border:0;margin:0 0 0 auto;padding:0;width:min(480px,100%);max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--ink);overscroll-behavior:contain}#menu::backdrop{background:#0008}#menu[open]{animation:masuk .22s ease-out}@keyframes masuk{from{transform:translateX(60px);opacity:0}}
 html:has(#menu[open]){overflow:hidden}
 #menu>div{min-height:100%;display:flex;flex-direction:column;padding:calc(6px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 28px}
 #menu .tutup{align-self:flex-end;display:flex;align-items:center;gap:8px;box-shadow:inset 0 0 0 1.5px var(--ink);padding:0 18px;margin-top:4px}#menu .tutup svg{width:20px;height:20px;margin-left:-4px}
-#menu nav{display:grid;gap:8px;margin-top:14px}#menu nav button{min-height:60px;padding:0 20px;font-size:23px;font-weight:700;letter-spacing:-.02em;text-align:left;border-radius:16px;background:var(--w);color:var(--di)}#menu nav button:hover{box-shadow:inset 0 0 0 2.5px var(--di)}#menu nav+nav{gap:0;margin-top:12px}#menu nav+nav button{background:none;color:var(--ink);font-size:19px;font-weight:600;min-height:48px;letter-spacing:0}#menu nav+nav button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+#menu nav{display:grid;gap:6px;margin-top:14px}#menu nav button{min-height:52px;padding:0 20px;font-size:23px;font-weight:700;letter-spacing:-.02em;text-align:left;border-radius:16px;background:var(--w);color:var(--di)}#menu nav button:hover{box-shadow:inset 0 0 0 2.5px var(--di)}#menu nav .polos{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--tepi)}#menu nav+nav{gap:0;margin-top:12px}#menu nav+nav button{background:none;color:var(--ink);font-size:19px;font-weight:600;min-height:48px;letter-spacing:0}#menu nav+nav button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 #menu .alat{margin-top:auto;padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}#menu .alat p{font-weight:600;color:var(--soft);margin-bottom:8px;font-size:16px}#menu .chip{gap:8px;flex-wrap:nowrap}#menu .chip button{flex:1;padding:0 6px}
 @media(prefers-reduced-motion:reduce){#menu[open]{animation:none}}
 .waktu{position:fixed;inset:env(safe-area-inset-top) 0 auto;height:5px;z-index:4}.waktu i{display:block;height:100%;background:var(--ink);width:100%}.waktu.mepet{height:10px}
@@ -120,8 +127,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 0;f
 .hafal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;font-weight:600;font-size:20px;margin-top:26px}.hafal div{display:flex;align-items:center;gap:5px}
 .angka{font-size:clamp(64px,13vw,112px);font-weight:700;line-height:1;letter-spacing:-.045em;margin:6px 0 10px}
 @media(max-width:560px){.pilg{grid-template-columns:repeat(3,1fr);gap:14px 12px}}
-@media(max-width:350px){[data-teks=besar] .pilg{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.tengah .chip{gap:8px}.tengah .chip button{flex:1 1 auto;padding:0 8px;font-size:16px}[data-teks=besar] .tengah .chip:has(>:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.nm{display:none}.hafal{grid-template-columns:repeat(2,1fr)}.pintu{grid-template-columns:1fr;grid-auto-rows:minmax(116px,1fr)}.bar .main{flex:1 1 auto;padding:0 14px}.bar .garis{padding:0 18px}.aksi>button{flex:1 1 auto}.pintu button:last-child{padding-bottom:calc(16px + env(safe-area-inset-bottom))}.atas{grid-template-columns:auto 1fr auto;gap:8px}.atas>:nth-child(2){justify-self:center}.atas>:last-child{gap:8px}.atas button{padding:0 14px}.nyawa{gap:2px}.nyawa svg{width:19px;height:19px}}
+@media(max-width:350px){.atas{gap:6px}.atas button{padding:0 11px}.tengah .chip:not(.bebas) input{flex-basis:72px;padding:0 4px}[data-teks=besar] .pilg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.tengah .chip{gap:8px}.tengah .chip button{flex:1 1 auto;padding:0 8px;font-size:16px}[data-teks=besar] .tengah .chip:not(.bebas):has(>:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.tengah .chip input{flex:1 1 88px;font-size:16px}[data-teks=besar] .tengah .chip input{width:100%;grid-column:1/-1}.nm{display:none}.hafal{grid-template-columns:repeat(2,1fr)}.pintu{grid-template-columns:1fr;grid-auto-rows:minmax(98px,1fr)}.pintu button:nth-child(n){grid-column:auto}.bar .main{flex:1 1 auto;padding:0 14px}.bar .garis{padding:0 18px}.aksi>button{flex:1 1 auto}.pintu button:last-child{padding-bottom:calc(16px + env(safe-area-inset-bottom))}.atas{grid-template-columns:auto 1fr auto;gap:8px}.atas>:nth-child(2){justify-self:center}.atas>:last-child{gap:8px}.atas button{padding:0 14px}.nyawa{gap:2px}.nyawa svg{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -141,7 +148,7 @@ const { num, pick } = SOAL;
 
 /* ---- data tersimpan di peramban ini ---- */
 const KEY = 'naik-pangkat-v1';
-let P = { best: 0, st: {}, salah: [], sim: [], suara: false, teks: '', tema: '', set: { topik: '', lv: '', n: '20', tempo: '60' } };
+let P = { best: 0, st: {}, salah: [], sim: [], suara: false, teks: '', tema: '', rekor: {}, set: { topik: '', lv: '', n: '20', tempo: '60', kn: 20, kt: [], kl: '', kw: '' } };
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) P = { ...P, ...x, set: { ...P.set, ...x.set } }; } catch {}
 const simpan = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
 const acc = t => { const s = P.st[t] || ''; return s ? [...s].filter(c => c === '1').length / s.length : null; };
@@ -155,6 +162,7 @@ const catat = (q, i) => {
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const rich = s => esc(s).replace(/\{([^\/{}]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^(\w+)/g, '<sup>$1</sup>');
 const mnt = d => { d = Math.max(0, Math.ceil(d)); return Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); };
+const lama = d => { d = Math.round(d * 10); return Math.floor(d / 600) + ':' + String(Math.floor(d % 600 / 10)).padStart(2, '0') + ',' + d % 10; };
 const golNama = s => GOL[Math.floor(s / 4)];
 
 // Elemen gambar figural: lihat figural.js. pas = potong ruang kosong di sekitar jaring kubus
@@ -181,7 +189,16 @@ const kunciPil = (q, j) => pilihan(q, () => 'disabled', i => i === q.a ? 'y' : i
 let ac; const bunyi = (...f) => { if (!P.suara) return; try { ac = ac || new AudioContext(); if (ac.state !== 'running') ac.resume(); f.forEach((hz, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .1; o.type = 'triangle'; o.frequency.value = hz; g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .22); }); } catch {} };
 
 /* ---- permainan ---- */
-let S = { v: 'home' };
+let S = { v: 'home' }, t0 = performance.now(), muncul = 0;
+// Speed run. kt = topik yang dipilih, kosong berarti semua. Rekor disimpan terpisah untuk tiap aturan
+const SEMUA = Object.keys(TP), topK = () => { const L = P.set.kt.filter(t => TP[t]); return L.length ? L : SEMUA; };
+const aturan = () => [P.set.kn, P.set.kl, P.set.kw, topK().length === SEMUA.length ? '' : [...topK()].sort().join()].join('|');
+const ubahT = d => {
+  const L = new Set(topK().length === SEMUA.length ? [] : P.set.kt), T = d.startsWith('b:') ? SOAL.BAGIAN[d.slice(2)].topik : BG.find(([, x]) => x.topik.includes(d))?.[1].topik || [], penuh = T.length && T.every(t => L.has(t));
+  if (!d) L.clear(); else if (d.startsWith('b:')) T.forEach(t => penuh ? L.delete(t) : L.add(t)); else if (penuh) { T.forEach(t => L.delete(t)); L.add(d); } else if (!L.delete(d)) L.add(d);
+  P.set.kt = L.size === SEMUA.length ? [] : [...L];
+};
+const mulaiKilat = () => mulai('kilat', { N: +P.set.kn, T: topK(), lv: P.set.kl, batas: +P.set.kw, kunci: aturan(), tas: [], pakai: 0 });
 const topikLemah = b0 => { const k = SOAL.BAGIAN[b0].topik, b = k.map(t => { const a = acc(t); return a === null ? 1.4 : 1 + 2.5 * (1 - a); }); let r = Math.random() * b.reduce((x, y) => x + y); return k.find((_, i) => (r -= b[i]) < 0) || k[0]; };
 // '' = semua bagian sama seringnya, 'b:verbal' = satu bagian, selain itu satu topik
 const pilihTopik = t => !t ? topikLemah(pick(BG)[0]) : t.startsWith('b:') ? topikLemah(t.slice(2)) : t;
@@ -189,13 +206,16 @@ const soalBaru = () => {
   let q; const r = Math.floor(S.step / 4);
   if (S.m === 'ulang') q = S.antre.shift();
   else if (S.m === 'latih') { q = SOAL.ambil(pilihTopik(S.topik), +S.lv || pick([1, 2, 2, 3]), S.akhir); }
+  else if (S.m === 'kilat') { if (!S.tas.length) S.tas = SOAL.alat.shuf(S.T); q = SOAL.ambil(S.tas.shift(), +S.lv || pick([1, 2, 2, 3]), S.akhir); }
   else q = SOAL.ambil(pilihTopik(''), pick(r < 4 ? [1, 1, 1, 2] : r < 8 ? [1, 2, 2, 2, 3] : [2, 2, 3, 3, 3]), S.akhir);
-  S.akhir = [...S.akhir, q.id].slice(-(S.m === 'latih' && TP[S.topik] ? 2 : 8));
-  S.q = q; S.fb = null; S.left = S.tot = DETIK[q.lv];
+  S.akhir = [...S.akhir, q.id].slice(-(S.m === 'latih' && TP[S.topik] ? 2 : S.m === 'kilat' ? Math.min(8, S.T.length * 2) : 8));
+  S.q = q; S.fb = null; S.left = S.tot = S.batas || DETIK[q.lv]; muncul = Date.now();
 };
 const mulai = (m, x = {}) => { S = { v: 'main', m, step: 0, hp: 3, run: 0, n: 0, ok: 0, per: {}, salah: [], akhir: [], jeda: false, ...x }; soalBaru(); tampil(true); };
 const jawab = i => {
   if (S.v !== 'main' || S.fb || S.jeda) return;
+  // ketukan ganda jangan sampai menjawab soal yang baru muncul
+  if (S.m === 'kilat') { if (i >= 0 && Math.abs(Date.now() - muncul) < 200) return; S.pakai += Math.min(2, (performance.now() - t0) / 1000); }
   const q = S.q, ok = catat(q, i), cepat = ok && S.m === 'naik' && S.left > S.tot / 2, r0 = Math.floor(S.step / 4);
   S.n++; const p = S.per[q.t] = S.per[q.t] || [0, 0]; p[1]++; let kabar = '';
   if (ok) {
@@ -204,14 +224,18 @@ const jawab = i => {
     if (Math.floor(S.step / 4) > r0) { const g = golNama(S.step); kabar = `Naik ke ${g[0]} ${g[1]}`; bunyi(523, 659, 784, 1047); } else bunyi(660, 880);
   } else { S.run = 0; S.salah.push({ q, i }); if (S.m === 'naik') S.hp--; bunyi(220, 165); }
   if (S.m === 'naik') { P.best = Math.max(P.best, Math.floor(S.step / 4)); simpan(); }
-  S.fb = { i, ok, cepat, kabar }; tampil();
+  S.fb = { i, ok, cepat, kabar, sisa: ok ? .45 : .9 }; tampil();
 };
 const lanjut = () => {
   if (S.v !== 'main' || !S.fb) return;
-  if ((S.m === 'naik' && (S.hp < 1 || S.step >= AK)) || (S.m === 'ulang' && !S.antre.length)) return selesai();
+  if ((S.m === 'naik' && (S.hp < 1 || S.step >= AK)) || (S.m === 'ulang' && !S.antre.length) || (S.m === 'kilat' && S.n >= S.N)) return selesai();
   soalBaru(); tampil(true);
 };
-const selesai = () => { if (!S.n && S.m !== 'sim') { S = { v: 'home' }; return tampil(true); } S = { ...S, v: 'hasil' }; tampil(true); };
+const selesai = () => { if (!S.n && S.m !== 'sim') { S = { v: 'home' }; return tampil(true); } if (S.m === 'kilat' && S.n >= S.N) {
+    const r = P.rekor[S.kunci]; S.dulu = r; S.baru = !r || S.ok > r[0] || (S.ok === r[0] && S.pakai < r[1]);
+    if (S.baru) { const { [S.kunci]: _, ...x } = P.rekor; P.rekor = Object.fromEntries([...Object.entries(x), [S.kunci, [S.ok, S.pakai]]].slice(-30)); simpan(); }
+  }
+  S = { ...S, v: 'hasil' }; tampil(true); };
 
 const mulaiSim = () => {
   const n = +P.set.n, qs = []; let akhir = [];
@@ -229,17 +253,17 @@ const kumpul = () => {
 const hati = on => `<svg viewBox="0 0 24 24"><path d="M12 21C3 14 2 10 2 7.500A5.300 5.300 0 0 1 12 5a5.300 5.300 0 0 1 10 2.500C22 10 21 14 12 21z" fill="${on ? 'var(--merah)' : 'none'}" stroke="var(--ink)" stroke-width="2"/></svg>`;
 const tanda = ok => `<svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.5" fill="var(--${ok ? 'hijau' : 'merah'})" stroke="var(--ink)"/><path fill="none" d="${ok ? 'M7.5 12.5l3 3 6-6.500' : 'M8.500 8.500l7 7m0-7l-7 7'}" stroke="var(--di)"/></svg>`;
 // warna halaman, dan warna bagian soal (wT menerima kode topik atau 'b:verbal')
-const WV = { home: 'biru', topik: 'hijau', siap: 'merah', maju: 'kuning', target: 'jingga', rumus: 'biru', pasang: 'ungu' }, WB = { verbal: 'biru', numerik: 'jingga', figural: 'ungu' };
+const WV = { home: 'biru', topik: 'hijau', kilat: 'biru', siap: 'merah', maju: 'kuning', target: 'jingga', rumus: 'biru', pasang: 'ungu' }, WB = { verbal: 'biru', numerik: 'jingga', figural: 'ungu' };
 const wT = t => WB[t.startsWith('b:') ? t.slice(2) : BG.find(([, x]) => x.topik.includes(t))[0]];
-const warna = () => S.v === 'main' ? S.jeda ? 'ungu' : wT(S.q.t) : S.v === 'sim' ? wT(S.qs[S.i].t) : S.v === 'hasil' ? { sim: 'merah', naik: 'ungu' }[S.m] || 'hijau' : WV[S.v];
+const warna = () => S.v === 'main' ? S.jeda ? 'ungu' : wT(S.q.t) : S.v === 'sim' ? wT(S.qs[S.i].t) : S.v === 'hasil' ? { sim: 'merah', naik: 'ungu', kilat: 'biru' }[S.m] || 'hijau' : WV[S.v];
 const batas = () => { const a = $('.atas'); if (a) document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = getComputedStyle(a).backgroundColor); };
 const PANAH = '<svg class="panah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>', BALIK = PANAH.replace('M4 12h15M13 6l6 6-6 6', 'M20 12H5M11 6l-6 6 6 6'), CENTANG = PANAH.replace('M4 12h15M13 6l6 6-6 6', 'M5 13l4.500 4.500L19 7'), SILANG = PANAH.replace('M4 12h15M13 6l6 6-6 6', 'M6 6l12 12M18 6L6 18'), GARIS2 = PANAH.replace('M4 12h15M13 6l6 6-6 6', 'M4 9h16M4 15h16');
 const tblMenu = `<button data-a="menu" aria-haspopup="dialog">${GARIS2}Menu</button>`;
 const kepala = `<div class="atas"><button data-a="home">${BALIK}Beranda</button><span></span><div>${tblMenu}</div></div>`;
 const chip = (nama, k, o) => `<div class="grup"><p>${nama}</p><div class="chip" role="group" aria-label="${nama}">${chipB(k, P.set[k], o)}</div></div>`;
 const chipB = (k, v, o) => o.map(([x, t]) => `<button data-a="set" data-k="${k}" data-v="${x}" aria-pressed="${String(x) === String(v)}">${t}</button>`).join('');
-const menuHtml = () => { const b = (v, t) => `<button data-a="buka" data-v="${v}" class="w-${WV[v]}">${t}</button>`; return `<div><button class="tutup" data-a="tutup">${SILANG}Tutup</button>
-  <nav aria-label="Halaman">${b('home', 'Beranda')}<button data-a="naik" class="w-ungu">Naik tangga</button>${b('topik', 'Latihan topik')}${b('siap', 'Simulasi')}${b('maju', 'Kemajuan')}</nav>
+const menuHtml = () => { const b = (v, t) => `<button data-a="buka" data-v="${v}" class="${v === 'home' ? 'polos' : 'w-' + WV[v]}">${t}</button>`; return `<div><button class="tutup" data-a="tutup">${SILANG}Tutup</button>
+  <nav aria-label="Halaman">${b('home', 'Beranda')}<button data-a="naik" class="w-ungu">Naik tangga</button>${b('topik', 'Latihan topik')}${b('kilat', 'Speed run')}${b('siap', 'Simulasi')}${b('maju', 'Kemajuan')}</nav>
   <nav aria-label="Bantuan">${b('target', 'Target nilai')}${b('rumus', 'Hafalan persen dan rumus')}${window.PASANG && !terpasang() ? b('pasang', 'Pasang di iPhone') : ''}</nav>
   <div class="alat"><div><p>Ukuran teks</p><div class="chip" role="group" aria-label="Ukuran teks">${chipB('teks', P.teks, [['', 'Biasa'], ['besar', 'Besar']])}</div></div><div><p>Suara</p><div class="chip" role="group" aria-label="Suara">${chipB('suara', P.suara ? 1 : '', [['', 'Mati'], [1, 'Nyala']])}</div></div><div><p>Latar</p><div class="chip" role="group" aria-label="Latar">${chipB('tema', P.tema, [['', 'Putih'], ['gelap', 'Gelap']])}</div></div></div></div>`; };
 const bagan = (aku, isi) => `<div class="skala">${isi ? `<i style="width:${(aku - 200) / 6}%"></i>` : ''}<span style="left:${250 / 6}%"><b>450 Tingkat IV</b></span><span style="left:${275 / 6}%"><b>475 Tingkat V, VI</b></span>${isi ? `<span class="aku" style="left:${(aku - 200) / 6}%"><b>${aku}</b></span>` : ''}<u style="left:0">200</u><u style="right:0">800</u></div>`;
@@ -250,15 +274,17 @@ const barisHasil = (k, t, [a, b]) => `<div class="w-${wT(k)}"><b>${t}</b><em>${a
 const perTopik = () => Object.keys(TP).filter(k => S.per[k]).map(k => barisHasil(k, TP[k], S.per[k])).join('');
 const daftarSalah = L => L.map(({ q, i }) => `<details><summary>${q.p ? rich(q.p.join(' ')) + ' ' : q.fig?.k === 'sel' || q.c[0].g ? TP[q.t] + '. ' : ''}${rich(q.q)} ${q.s ? rich(q.s) : ''}${q.xy ? `X: ${rich(q.xy[0])}. Y: ${rich(q.xy[1])}.` : ''}</summary>${fig(q.fig)}${q.c[0].g ? `${i === null || i < 0 ? '<p>Tidak dijawab.</p>' : ''}${kunciPil(q, i)}` : `<p>${i === null || i < 0 ? 'Tidak dijawab.' : `Jawabanmu: ${rich(q.c[i])}.`} Yang benar: <b>${rich(q.c[q.a])}</b>.</p>`}<p>${rich(q.ex)}</p></details>`).join('');
 
+const rekorK = () => { const r = P.rekor[aturan()]; return r ? `Rekormu dengan aturan ini: ${r[0]} dari ${P.set.kn} benar dalam ${lama(r[1])}.` : ''; };
 const terpasang = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
 const V = {
   home() {
     const pintu = (k, a, t, ket) => `<button class="${k}" ${a}><b>${t}</b><span>${ket}</span><i>${PANAH}</i></button>`;
     return `<div class="fokus"><div class="atas"><span>Tes Potensi UPKP</span><span></span><div>${tblMenu}</div></div><h1 class="nama">Naik Pangkat</h1><div class="pintu">
-    ${pintu('a', 'data-a="naik"', 'Naik tangga', P.best ? `Rekormu ${GOL[P.best][0]}. Tiga nyawa, waktu berjalan.` : 'Dari II/a sampai IV/e. Tiga nyawa, waktu berjalan.')}
-    ${pintu('b', 'data-a="buka" data-v="topik"', 'Latihan topik', 'Verbal, numerik, figural. Tanpa batas waktu.')}
-    ${pintu('c', 'data-a="buka" data-v="siap"', 'Simulasi', P.sim.length ? `Nilai terakhirmu ${P.sim.at(-1).nilai}. Skala 200\u2060–\u2060800.` : 'Berwaktu, nilai skala 200\u2060–\u2060800.')}
+    ${pintu('a', 'data-a="naik"', 'Naik tangga', P.best ? `Rekormu ${GOL[P.best][0]}. Tiga nyawa.` : 'Dari II/a ke IV/e, tiga nyawa.')}
+    ${pintu('b', 'data-a="buka" data-v="topik"', 'Latihan topik', 'Santai, dengan pembahasan.')}
+    ${pintu('e', 'data-a="buka" data-v="kilat"', 'Speed run', 'Jawab cepat, langsung lanjut.')}
+    ${pintu('c', 'data-a="buka" data-v="siap"', 'Simulasi', P.sim.length ? `Nilai terakhirmu ${P.sim.at(-1).nilai}.` : 'Berwaktu, nilai skala 200\u2060–\u2060800.')}
     ${pintu('d', 'data-a="buka" data-v="maju"', 'Kemajuan', P.salah.length ? `${P.salah.length} soal salah siap diulang.` : 'Kemampuanmu di tiap topik.')}
     </div></div>`;
   },
@@ -269,6 +295,17 @@ const V = {
     <div class="grup"><p>Bagian</p><div class="chip" role="group" aria-label="Bagian">${chipB('topik', b, [['', 'Semua'], ...BG.map(([k, x]) => ['b:' + k, x.nama])])}</div></div>
     <button class="main lebar" data-a="latih" data-t="${b}">Mulai semua ${b ? SOAL.BAGIAN[L[0]].nama.toLowerCase() : 'topik'}${PANAH}</button>
     <h2 style="margin-top:36px">Atau pilih satu topik</h2><div class="daftar">${L.flatMap(k => SOAL.BAGIAN[k].topik).map(k => { const a = acc(k); return `<button class="baris w-${wT(k)}" data-a="latih" data-t="${k}"><b>${TP[k]}</b><em>${a === null ? 'Belum dicoba' : Math.round(a * 100) + '% benar'}</em><i>${PANAH}</i></button>`; }).join('')}</div></div></div>`;
+  },
+  kilat() {
+    const kt = topK(), semua = kt.length === SEMUA.length, n = P.set.kn, bebas = ![10, 20, 30, 50].includes(+n);
+    const tb = (t, nama, on) => `<button data-a="topikK" data-t="${t}" aria-pressed="${on}">${nama}</button>`;
+    return `<div class="fokus">${kepala}<div class="judul"><h1>Speed run</h1><p class="ket">Benar atau salah langsung terlihat, lalu soal berikutnya muncul sendiri.</p></div><div class="tengah">
+    <div class="grup"><p>Jumlah soal</p><div class="chip" role="group" aria-label="Jumlah soal">${chipB('kn', n, [10, 20, 30, 50].map(x => [x, x]))}<input id="kn" type="number" inputmode="numeric" min="1" max="200" placeholder="Lainnya" aria-label="Jumlah soal lain, 1 sampai 200" value="${bebas ? n : ''}"></div></div>
+    ${chip('Kesulitan', 'kl', [['', 'Campur'], [1, 'Mudah'], [2, 'Sedang'], [3, 'Sulit']])}
+    ${chip('Batas waktu per soal', 'kw', [['', 'Bebas'], [15, '15 detik'], [30, '30 detik'], [60, '60 detik']])}
+    <div class="grup"><p>Topik, boleh lebih dari satu</p><div class="chip bebas">${tb('', 'Semua topik', semua)}</div></div>
+    ${BG.map(([b, { nama, topik }]) => { const penuh = !semua && topik.every(t => kt.includes(t)); return `<div class="grup w-${WB[b]}"><p>${nama}</p><div class="chip bebas" role="group" aria-label="${nama}">${tb('b:' + b, 'Semua ' + nama.toLowerCase(), penuh)}${topik.map(t => tb(t, TP[t], !semua && !penuh && kt.includes(t))).join('')}</div></div>`; }).join('')}
+    <p class="ket" id="rk">${rekorK()}</p><div class="bar"><button class="main" data-a="kilat" id="mulaiK">Mulai ${n} soal</button></div></div></div>`;
   },
   siap() {
     const mt = P.set.n * P.set.tempo / 60;
@@ -291,14 +328,14 @@ const V = {
   },
   pasang() { return `<div class="fokus">${kepala}<div class="judul"><h1>Pasang di iPhone</h1></div><div class="tengah"><ul class="fakta"><li>1. Buka halaman ini di <b>Safari</b>.</li><li>2. Ketuk tombol <b>Bagikan</b>.</li><li>3. Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ul><p>Setelah dipasang, permainan terbuka satu layar penuh dan jalan tanpa internet. Kemajuan di aplikasi terpisah dari kemajuan di Safari, jadi pasang dulu sebelum mulai berlatih.</p></div></div>`; },
   main() {
-    const q = S.q, f = S.fb, g = golNama(S.step), naik = S.m === 'naik';
-    const skor = naik ? `<b>${g[0]}</b><span class="nm"> ${g[1]}</span>${S.step < AK ? ` ${S.step % 4}/4` : ``}` : S.m === 'ulang' ? `${S.antre.length + (f ? 0 : 1)} soal lagi` : S.n ? `<b>${S.ok}</b> dari ${S.n} benar` : 'Latihan';
-    const atas = `${naik ? '<div class="waktu"><i id="wkt"></i></div>' : ''}<div class="atas"><button data-a="home">Keluar</button><span>${skor}</span><div>${naik ? `<div class="nyawa" role="img" aria-label="Nyawa ${S.hp} dari 3">${[1, 2, 3].map(i => hati(i <= S.hp)).join('')}</div>${S.jeda || f ? '' : '<button data-a="jeda">Jeda</button>'}` : ''}</div></div>`;
+    const q = S.q, f = S.fb, g = golNama(S.step), naik = S.m === 'naik', kilat = S.m === 'kilat';
+    const skor = kilat ? f && !S.jeda ? `<span class="vonis" role="status">${tanda(f.ok)}${f.ok ? 'Benar' : f.i < 0 ? 'Waktu habis' : 'Salah'}</span>` : `<b>${Math.min(S.N, S.n + (f ? 0 : 1))}/${S.N}</b>` : naik ? `<b>${g[0]}</b><span class="nm"> ${g[1]}</span>${S.step < AK ? ` ${S.step % 4}/4` : ``}` : S.m === 'ulang' ? `${S.antre.length + (f ? 0 : 1)} soal lagi` : S.n ? `<b>${S.ok}</b> dari ${S.n} benar` : 'Latihan';
+    const atas = `${naik || kilat ? '<div class="waktu"><i id="wkt"></i></div>' : ''}<div class="atas ${kilat && f && !S.jeda ? f.ok ? 'oke' : 'salah' : ''}"><button data-a="home">Keluar</button><span>${skor}</span><div>${kilat ? `<b id="jam" role="timer">${mnt(Math.floor(S.pakai))}</b>${S.jeda || f ? '' : '<button data-a="jeda">Jeda</button>'}` : naik ? `<div class="nyawa" role="img" aria-label="Nyawa ${S.hp} dari 3">${[1, 2, 3].map(i => hati(i <= S.hp)).join('')}</div>${S.jeda || f ? '' : '<button data-a="jeda">Jeda</button>'}` : ''}</div></div>`;
     if (S.jeda) return `<div class="fokus">${atas}<div class="tengah"><h2>Dijeda</h2><p style="margin-top:8px">Soal disembunyikan dan waktu berhenti.</p><div class="aksi"><button class="main" data-a="jeda">Lanjutkan</button></div></div></div>`;
     const judul = f && (f.ok ? (f.cepat ? 'Benar dan cepat, naik dua langkah' : 'Benar') : f.i < 0 ? 'Waktu habis' : 'Belum tepat');
     return `<div class="fokus">${atas}<div class="tengah"><p class="kecil">${TP[q.t]}, ${TK[q.lv].toLowerCase()}</p>${soalHtml(q)}
     ${f ? kunciPil(q, f.i) : pilihan(q, i => `data-a="jawab" data-i="${i}"`)}
-    <div aria-live="polite">${f ? `<div class="fb"><h3>${tanda(f.ok)}${judul}</h3>${f.kabar ? `<p><b>${f.kabar}.</b></p>` : ''}<p>${rich(q.ex)}</p></div>` : ''}</div>${f ? `<div class="bar"><button class="main" data-a="lanjut" id="lanjut">${naik && (S.hp < 1 || S.step >= AK) || S.m === 'ulang' && !S.antre.length ? 'Lihat hasil' : 'Soal berikutnya'}</button></div>` : naik && !S.n ? '<p class="ket">Empat langkah untuk naik satu golongan. Jawab sebelum separuh waktu untuk dua langkah.</p>' : ''}</div></div>`;
+    <div aria-live="polite">${f && !kilat ? `<div class="fb"><h3>${tanda(f.ok)}${judul}</h3>${f.kabar ? `<p><b>${f.kabar}.</b></p>` : ''}<p>${rich(q.ex)}</p></div>` : ''}</div>${kilat ? '' : f ? `<div class="bar"><button class="main" data-a="lanjut" id="lanjut">${naik && (S.hp < 1 || S.step >= AK) || S.m === 'ulang' && !S.antre.length ? 'Lihat hasil' : 'Soal berikutnya'}</button></div>` : naik && !S.n ? '<p class="ket">Empat langkah untuk naik satu golongan. Jawab sebelum separuh waktu untuk dua langkah.</p>' : ''}</div></div>`;
   },
   sim() {
     const q = S.qs[S.i], n = S.qs.length, isi = S.ans.filter(a => a !== null).length;
@@ -309,15 +346,15 @@ const V = {
     <div class="nav" aria-label="Daftar soal">${S.qs.map((_, i) => `<button data-a="ke" data-i="${i}" class="${S.ans[i] !== null ? 'is' : ''} ${S.ragu[i] ? 'rg' : ''} ${i === S.i ? 'kini' : ''}" aria-label="Soal ${i + 1}${S.ans[i] !== null ? ', terjawab' : ''}${S.ragu[i] ? ', ragu' : ''}">${i + 1}</button>`).join('')}</div></div></div>`;
   },
   hasil() {
-    const sim = S.m === 'sim', g = golNama(S.step || 0), lemah = Object.entries(S.per).filter(([, [a, b]]) => a < b).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
-    const j = sim ? (S.nilai >= 475 ? 'Di atas batas semua tingkat' : S.nilai >= 450 ? 'Lolos batas Tingkat IV, kurang sedikit untuk V dan VI' : 'Masih di bawah batas 450') : S.m === 'naik' ? (S.step >= AK ? 'Sampai puncak: Pembina Utama' : `Berhenti di ${g[0]} ${g[1]}`) : 'Latihan selesai';
-    return `<div class="fokus">${kepala}<div class="judul"><h2>${j}</h2><p class="angka">${sim ? S.nilai : `${Math.round(S.ok / S.n * 100)}%`}</p><p style="margin-top:8px">${S.ok} dari ${S.n} soal benar${sim ? `, sisa waktu ${mnt(S.sisa)}. Nilai = 200 + 600 × ${S.ok} ÷ ${S.n}.` : '.'}</p></div><div class="tengah">${sim ? bagan(S.nilai, 1) : ''}
-    <div class="aksi"><button class="main" data-a="${sim ? 'sim' : S.m === 'naik' ? 'naik' : 'latih-lagi'}">${sim ? 'Simulasi lagi' : S.m === 'naik' ? 'Naik lagi dari II/a' : 'Latihan lagi'}</button>${lemah ? `<button class="garis" data-a="latih" data-t="${lemah[0]}">Latih ${kecilT(lemah[0])}</button>` : ''}</div>
+    const sim = S.m === 'sim', kilat = S.m === 'kilat', g = golNama(S.step || 0), lemah = Object.entries(S.per).filter(([, [a, b]]) => a < b).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
+    const j = sim ? (S.nilai >= 475 ? 'Di atas batas semua tingkat' : S.nilai >= 450 ? 'Lolos batas Tingkat IV, kurang sedikit untuk V dan VI' : 'Masih di bawah batas 450') : S.m === 'naik' ? (S.step >= AK ? 'Sampai puncak: Pembina Utama' : `Berhenti di ${g[0]} ${g[1]}`) : kilat ? S.n < S.N ? `Berhenti setelah ${S.n} dari ${S.N} soal` : S.baru && S.dulu ? 'Rekor baru' : 'Speed run selesai' : 'Latihan selesai';
+    return `<div class="fokus">${kepala}<div class="judul"><h2>${j}</h2><p class="angka">${sim ? S.nilai : kilat ? lama(S.pakai) : `${Math.round(S.ok / S.n * 100)}%`}</p><p style="margin-top:8px">${S.ok} dari ${S.n} soal benar${sim ? `, sisa waktu ${mnt(S.sisa)}. Nilai = 200 + 600 × ${S.ok} ÷ ${S.n}.` : kilat ? `, rata-rata ${num(Math.round(S.pakai / S.n * 10) / 10)} detik per soal.` : '.'}${S.dulu && kilat ? ` ${S.baru ? 'Rekor sebelumnya' : 'Rekormu'}: ${S.dulu[0]} benar dalam ${lama(S.dulu[1])}.` : ''}</p></div><div class="tengah">${sim ? bagan(S.nilai, 1) : ''}
+    <div class="aksi">${kilat ? `<button class="main" data-a="kilat">Speed run lagi</button><button class="garis" data-a="buka" data-v="kilat">Ubah aturan</button>` : `<button class="main" data-a="${sim ? 'sim' : S.m === 'naik' ? 'naik' : 'latih-lagi'}">${sim ? 'Simulasi lagi' : S.m === 'naik' ? 'Naik lagi dari II/a' : 'Latihan lagi'}</button>${lemah ? `<button class="garis" data-a="latih" data-t="${lemah[0]}">Latih ${kecilT(lemah[0])}</button>` : ''}`}</div>
     ${sim ? `<div class="top" style="margin-top:30px">${BG.map(([b, x]) => barisHasil('b:' + b, x.nama, jml(x.topik.map(k => S.per[k] || [0, 0])))).join('')}</div><details><summary>Rincian per topik</summary><div class="top" style="margin-top:0">${perTopik()}</div></details>` : `<div class="top">${perTopik()}</div>`}
     ${S.salah.length ? `<h2 style="margin:36px 0 12px">Pembahasan ${S.salah.length} soal yang belum benar</h2>${daftarSalah(S.salah)}` : ''}</div></div>`;
   }
 };
-const jamUi = () => { const w = $('#wkt'); if (w) { w.style.width = Math.max(0, S.left / S.tot * 100) + '%'; w.parentNode.classList.toggle('mepet', S.left / S.tot < .25); } const j = $('#jam'); if (j) j.textContent = mnt(S.left); };
+const jamUi = () => { const w = $('#wkt'), k = S.m === 'kilat'; if (w && k && !S.batas) w.style.width = S.n / S.N * 100 + '%'; else if (w) { w.style.width = Math.max(0, S.left / S.tot * 100) + '%'; w.parentNode.classList.toggle('mepet', S.left / S.tot < .25); } const j = $('#jam'); if (j) j.textContent = mnt(k ? Math.floor(S.pakai) : S.left); };
 const tampil = atas => {
   document.body.className = 'w-' + warna(); app.dataset.v = S.v; panel.innerHTML = V[S.v](); batas();
   jamUi(); if (atas) { scrollTo(0, 0); panel.scrollTop = 0; panel.focus({ preventScroll: true }); }
@@ -326,30 +363,37 @@ const tampil = atas => {
 const A = {
   home() { if (S.v === 'main' && S.n) return selesai(); if (S.v === 'sim') { S.konf = true; return tampil(true); } S = { v: 'home' }; tampil(true); },
   naik() { mulai('naik'); }, latih(d) { mulai('latih', { topik: d.t, lv: S.v === 'topik' ? P.set.lv : '' }); }, 'latih-lagi'() { mulai('latih', { topik: S.topik || '', lv: S.lv || '' }); },
-  ulang() { mulai('ulang', { antre: P.salah.map(x => x.q) }); }, sim: mulaiSim, jawab(d) { jawab(+d.i); }, lanjut, selesai, jeda() { S.jeda = !S.jeda; tampil(); },
+  ulang() { mulai('ulang', { antre: P.salah.map(x => x.q) }); }, sim: mulaiSim, kilat: mulaiKilat, topikK(d) { ubahT(d.t); simpan(); tampil(); document.querySelector(`[data-a=topikK][data-t="${d.t}"]`)?.focus({ preventScroll: true }); }, jawab(d) { jawab(+d.i); }, lanjut, selesai, jeda() { S.jeda = !S.jeda; tampil(); },
   buka(d) { S = { v: d.v }; tampil(true); }, menu() { const m = $('#menu'); m.innerHTML = menuHtml(); m.showModal(); m.scrollTop = 0; }, tutup() { $('#menu').close(); },
   set(d) { if (d.k === 'suara') P.suara = !!d.v; else if (d.k === 'teks' || d.k === 'tema') P[d.k] = d.v; else P.set[d.k] = d.v; simpan(); teks(); if ($('#menu').open) $('#menu').innerHTML = menuHtml(); else tampil(); document.querySelector(`[data-k="${d.k}"][data-v="${d.v}"]`)?.focus(); if (d.k === 'suara') bunyi(660); },
   pilih(d) { S.ans[S.i] = +d.i; tampil(); }, ke(d) { const i = +d.i; if (i >= 0 && i < S.qs.length) { S.i = i; S.konf = false; tampil(true); } }, ragu() { S.ragu[S.i] = !S.ragu[S.i]; tampil(); }, tanya() { S.konf = !S.konf; tampil(true); }, batal() { S = { v: 'home' }; tampil(true); }, kumpul
 };
 const teks = () => { document.documentElement.dataset.teks = P.teks; document.documentElement.dataset.tema = P.tema; batas(); };
 document.addEventListener('click', e => { const m = $('#menu'), b = e.target.closest('[data-a]'); if (e.target === m) return m.close(); if (!b || b.disabled) return; if (m.open && !['set', 'tutup'].includes(b.dataset.a)) m.close(); A[b.dataset.a](b.dataset); });
+// jumlah soal diketik: perbarui di tempat, supaya ketukan pada tombol Mulai tidak hilang
+const jumlah = akhir => { const e = $('#kn'), x = Math.round(+e.value), ada = e.value !== '' && x >= 1; P.set.kn = ada ? Math.min(200, x) : 20; if (akhir && ada) e.value = P.set.kn; simpan(); document.querySelectorAll('[data-k=kn]').forEach(b => b.setAttribute('aria-pressed', !ada && +b.dataset.v === 20)); $('#mulaiK').textContent = `Mulai ${P.set.kn} soal`; $('#rk').textContent = rekorK(); };
+document.addEventListener('input', e => { if (e.target.id === 'kn') jumlah(); }); document.addEventListener('change', e => { if (e.target.id === 'kn') jumlah(true); });
 document.addEventListener('keydown', e => {
+  if (e.target.id === 'kn') { if (e.key === 'Enter') e.target.blur(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || $('#menu').open) return;
   const k = e.key.toLowerCase(), i = '12345'.indexOf(k) >= 0 ? +k - 1 : k.length === 1 ? 'abcde'.indexOf(k) : -1;
   if (S.v === 'main' && !S.fb && i >= 0 && i < S.q.c.length) jawab(i);
   else if (S.v === 'sim') { if (i >= 0 && i < S.qs[S.i].c.length) A.pilih({ i }); else if (k === 'arrowright') A.ke({ i: S.i + 1 }); else if (k === 'arrowleft') A.ke({ i: S.i - 1 }); }
   else if (S.v === 'main' && S.fb && k === 'enter' && e.target.tagName !== 'BUTTON') lanjut();
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (S.v === 'main' && S.m === 'naik' && !S.fb && !S.jeda) { S.jeda = true; tampil(); } titip(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return; if (S.v === 'main' && !S.jeda && (S.m === 'kilat' || S.m === 'naik' && !S.fb)) { S.jeda = true; tampil(); } titip(); });
 // Ponsel bisa menutup aplikasi kapan saja: simpan sesi yang sedang berjalan, lanjutkan saat dibuka lagi
 const SESI = KEY + '-sesi';
 const titip = () => { try { if (S.v === 'main' || S.v === 'sim') localStorage.setItem(SESI, JSON.stringify({ t: Date.now(), S })); else localStorage.removeItem(SESI); } catch {} };
-const ambilSesi = () => { try { const x = JSON.parse(localStorage.getItem(SESI)); if (x && Date.now() - x.t < 432e5 && (x.S.v === 'main' || x.S.v === 'sim')) { if (x.S.m === 'naik' && !x.S.fb) x.S.jeda = true; return x.S; } } catch {} return null; };
+const ambilSesi = () => { try { const x = JSON.parse(localStorage.getItem(SESI)); if (x && Date.now() - x.t < 432e5 && (x.S.v === 'main' || x.S.v === 'sim')) { if (x.S.m === 'kilat' || x.S.m === 'naik' && !x.S.fb) x.S.jeda = true; return x.S; } } catch {} return null; };
 addEventListener('pagehide', titip);
-let t0 = performance.now();
 setInterval(() => {
   const t = performance.now(), dt = Math.min(2, (t - t0) / 1000); t0 = t;
   if (S.v === 'main' && S.m === 'naik' && !S.fb && !S.jeda) { S.left -= dt; if (S.left <= 0) jawab(-1); else jamUi(); }
+  else if (S.v === 'main' && S.m === 'kilat' && !S.jeda) {
+    if (S.fb) { if ((S.fb.sisa -= dt) <= 0) lanjut(); }
+    else { S.pakai += dt; if (S.batas && (S.left -= dt) <= 0) jawab(-1); else jamUi(); }
+  }
   else if (S.v === 'sim') { S.left -= dt; if (S.left <= 0) { S.left = 0; kumpul(); } else jamUi(); }
 }, 150);
 const boot = d => { teks(); S = d && d.S && V[d.S.v] ? d.S : ambilSesi() || S; tampil(); };
